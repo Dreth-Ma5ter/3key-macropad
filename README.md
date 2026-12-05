@@ -99,3 +99,9 @@ dotnet publish TriKeyStudio.csproj -c Release -r win-x64 --self-contained false 
 ```
 
 Profiles and settings are automatically saved to `%AppData%\TriKeyStudio\profiles.json` (with a portable `profiles.json` fallback beside the executable if `%AppData%` is restricted).
+
+---
+
+## Contributors
+
+- **reludy**
