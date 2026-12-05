@@ -14,8 +14,13 @@
     <header class="topbar">
       <div class="brand-group">
         <img src="icon.png" alt="3key macropad" class="brand-icon" />
-        <span class="brand-title">3key macropad</span>
-        <span class="web-badge">WebHID</span>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">3KEY MACROPAD</span>
+            <span class="web-badge">WEBHID</span>
+          </div>
+          <div class="brand-sub">3 Keys · 1 Rotary Knob</div>
+        </div>
       </div>
 
       <div class="topbar-actions">
@@ -90,95 +95,130 @@
       </div>
     </div>
 
-    <!-- Main Workspace -->
+    <!-- Main Split Workspace -->
     <main class="workspace">
-      <!-- Interactive Macropad Diagram -->
-      <section id="stageBg" class="stage dotted">
-        <div class="pad-chassis" id="padChassis">
-          <div class="pad-top-row">
-            <span>CH57x · 1189:8890</span>
-            <span id="txtActiveLayerTag">LAYER 1 · PRODUCTIVITY</span>
+      <!-- LEFT CARD: Interactive Macropad Stage matching Desktop App -->
+      <section id="stageBg" class="stage-card dotted">
+        <!-- Stage Top Header -->
+        <div class="stage-header">
+          <div class="stage-layer-info">
+            <span id="txtLayerBadge" class="layer-badge">LAYER 1 / 3</span>
+            <span id="txtActiveLayerTag" class="layer-name-heading">Productivity</span>
           </div>
-          <div id="padLedStrip" class="pad-led-indicator"></div>
+          <div id="activityBadge" class="activity-badge" aria-live="polite">
+            <span id="txtActivityBadge">⟲ CCW</span>
+          </div>
+        </div>
 
-          <div class="pad-controls-grid">
-            <div class="keys-row">
-              <button class="keycap" data-input="Key1" type="button">
-                <div class="keycap-face">
-                  <span class="keycap-slot">K1</span>
-                  <span class="keycap-action" id="lblKey1">Ctrl+C</span>
-                  <span class="keycap-type" id="subKey1">Shortcut</span>
-                </div>
-              </button>
+        <!-- Hardware Diagram Canvas (550x276 desktop proportions) -->
+        <div class="pad-diagram-wrap" id="padDiagramWrap">
+          <div class="pad-diagram" id="padChassis">
+            <!-- Top-right USB Cable + Boot SVG -->
+            <svg class="usb-cable-svg" viewBox="0 0 550 276" fill="none" aria-hidden="true">
+              <path d="M 462,68 C 492,48 517,25 542,4" stroke="var(--pad-bezel)" stroke-width="7" stroke-linecap="round" />
+            </svg>
+            <div class="usb-boot" aria-hidden="true"></div>
 
-              <button class="keycap" data-input="Key2" type="button">
-                <div class="keycap-face">
-                  <span class="keycap-slot">K2</span>
-                  <span class="keycap-action" id="lblKey2">Ctrl+V</span>
-                  <span class="keycap-type" id="subKey2">Shortcut</span>
-                </div>
-              </button>
+            <!-- Soft Radial Underglow -->
+            <div id="padUnderglow" class="pad-underglow" aria-hidden="true"></div>
 
-              <button class="keycap" data-input="Key3" type="button">
-                <div class="keycap-face">
-                  <span class="keycap-slot">K3</span>
-                  <span class="keycap-action" id="lblKey3">Ctrl+Z</span>
-                  <span class="keycap-type" id="subKey3">Shortcut</span>
+            <!-- Acrylic Sandwich Macropad Chassis -->
+            <div class="acrylic-chassis">
+              <div id="padLedStrip" class="inner-rgb-rim" aria-hidden="true"></div>
+
+              <!-- 4 Corner Hex Screws -->
+              <span class="hex-screw tl" aria-hidden="true"></span>
+              <span class="hex-screw tr" aria-hidden="true"></span>
+              <span class="hex-screw bl" aria-hidden="true"></span>
+              <span class="hex-screw br" aria-hidden="true"></span>
+
+              <!-- 3 Mechanical Keys + 1 Rotary Knob -->
+              <div class="pad-hardware-row">
+                <button class="hw-keycap" data-input="Key1" type="button">
+                  <span class="hw-key-inner">
+                    <span class="hw-key-slot">K1</span>
+                    <span class="hw-key-label" id="lblKey1">Copy</span>
+                    <span class="hw-key-led"></span>
+                  </span>
+                </button>
+
+                <button class="hw-keycap" data-input="Key2" type="button">
+                  <span class="hw-key-inner">
+                    <span class="hw-key-slot">K2</span>
+                    <span class="hw-key-label" id="lblKey2">Paste</span>
+                    <span class="hw-key-led"></span>
+                  </span>
+                </button>
+
+                <button class="hw-keycap" data-input="Key3" type="button">
+                  <span class="hw-key-inner">
+                    <span class="hw-key-slot">K3</span>
+                    <span class="hw-key-label" id="lblKey3">Undo</span>
+                    <span class="hw-key-led"></span>
+                  </span>
+                </button>
+
+                <div class="hw-knob-zone" id="knobWheelZone" title="Click center for Knob Press or scroll mouse wheel to preview Left/Right">
+                  <svg class="knob-arcs-svg" viewBox="0 0 122 116" fill="none" aria-hidden="true">
+                    <path id="arcKnobCcw" class="knob-arc-path" d="M 38,14 A 50,50 0 0 0 38,102" />
+                    <path id="arcKnobCw" class="knob-arc-path" d="M 84,14 A 50,50 0 0 1 84,102" />
+                  </svg>
+                  <span id="glyphKnobCcw" class="knob-glyph left" aria-hidden="true">⟲</span>
+                  <span id="glyphKnobCw" class="knob-glyph right" aria-hidden="true">⟳</span>
+
+                  <button class="hw-knob-outer" data-input="KnobPress" type="button">
+                    <span class="hw-knob-dial-wrap">
+                      <span id="knobDialArm" class="hw-knob-dial">
+                        <span class="hw-knob-tick"></span>
+                        <span class="hw-knob-dot b"></span>
+                        <span class="hw-knob-dot l"></span>
+                        <span class="hw-knob-dot r"></span>
+                      </span>
+                      <span class="hw-knob-text">
+                        <span class="hw-knob-title">KNOB</span>
+                        <span class="hw-knob-action" id="lblKnobPress">Mute</span>
+                      </span>
+                    </span>
+                  </button>
                 </div>
-              </button>
+              </div>
             </div>
 
-            <div class="knob-column">
-              <div class="knob-ring-wrap" id="knobWheelZone" title="Click center for Knob Press or scroll wheel to preview Left/Right">
-                <div id="arcKnobCcw" class="knob-arc ccw"></div>
-                <div id="arcKnobCw" class="knob-arc cw"></div>
-
-                <button class="knob-press-btn" data-input="KnobPress" type="button">
-                  <div class="knob-cap">
-                    <div id="knobDialArm" class="knob-dial-arm">
-                      <span class="knob-dial-notch"></span>
-                    </div>
-                    <span class="knob-label-top">KNOB</span>
-                    <span class="knob-label-main" id="lblKnobPress">Mute</span>
-                  </div>
-                </button>
-              </div>
-
-              <div class="knob-side-btns">
-                <button class="knob-turn-pill" data-input="KnobCcw" type="button">
-                  <span class="knob-turn-dir">↺ Left</span>
-                  <span class="knob-turn-act" id="lblKnobCcw">Vol -</span>
-                </button>
-                <button class="knob-turn-pill" data-input="KnobCw" type="button">
-                  <span class="knob-turn-dir">↻ Right</span>
-                  <span class="knob-turn-act" id="lblKnobCw">Vol +</span>
-                </button>
-              </div>
+            <!-- Knob Left & Knob Right Clickable Pills (below bottom-right like Desktop) -->
+            <div class="knob-pills-row">
+              <button class="knob-dir-pill" data-input="KnobCcw" type="button">
+                <span class="knob-dir-tag">⟲ Knob Left:</span>
+                <span class="knob-dir-val" id="lblKnobCcw">Scroll ↓</span>
+              </button>
+              <button class="knob-dir-pill" data-input="KnobCw" type="button">
+                <span class="knob-dir-tag">Knob Right ⟳:</span>
+                <span class="knob-dir-val" id="lblKnobCw">Scroll ↑</span>
+              </button>
             </div>
           </div>
         </div>
 
         <!-- Hardware LED Selector -->
         <div class="led-bar" id="ledBar">
-          <span class="led-title">PAD LED MODE</span>
+          <span class="led-title">PAD LED</span>
           <div class="led-pills">
             <button class="pill-toggle led-pill" data-led="Off" type="button">Off (HW 0)</button>
             <button class="pill-toggle led-pill" data-led="Reactive" type="button">Follow Key (HW 1)</button>
-            <button class="pill-toggle led-pill" data-led="Rainbow" type="button">Color Cycle (HW 2)</button>
+            <button class="pill-toggle led-pill" data-led="Rainbow" type="button">Sequential Cycle (HW 2)</button>
           </div>
         </div>
 
         <p class="stage-hint">
-          Click any key or knob direction to edit · Scroll wheel over the knob to animate · Click background to deselect
+          Click a key or knob to edit, or click the background to deselect. Scroll wheel over the knob to animate.
         </p>
       </section>
 
-      <!-- Right Inspector -->
+      <!-- RIGHT CARD: Action Inspector -->
       <aside class="inspector">
         <div id="panelNoSelection" class="empty-state">
-          <div class="empty-state-title">Click a Key or Knob to Edit</div>
+          <div class="empty-state-title">Click a key to edit</div>
           <p class="empty-state-sub">
-            Select Key 1–3, Knob Press, Knob Left, or Knob Right on the macropad diagram to configure its binding.
+            Select K1, K2, K3, or a knob action on the macropad diagram to customize its shortcut or hardware command.
           </p>
         </div>
 
@@ -236,7 +276,7 @@
           </div>
 
           <div>
-            <label class="field-label" for="txtCustomLabel">Display Label (Optional)</label>
+            <label class="field-label" for="txtCustomLabel">Keycap Label (optional)</label>
             <input id="txtCustomLabel" class="text-input" type="text" placeholder="Auto label from key/command" maxlength="24" />
           </div>
 
@@ -261,7 +301,7 @@
 
     <footer class="statusbar">
       <span id="txtStatus">Ready — configure keys or connect your macropad via USB.</span>
-      <span>Changes auto-save in browser storage</span>
+      <span>Auto-saved in browser storage</span>
     </footer>
   </div>
 

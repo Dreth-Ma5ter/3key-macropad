@@ -337,14 +337,21 @@
     btnRenameLayer: $("btnRenameLayer"),
     btnDeleteLayer: $("btnDeleteLayer"),
     stageBg: $("stageBg"),
+    padDiagramWrap: $("padDiagramWrap"),
     padChassis: $("padChassis"),
+    padUnderglow: $("padUnderglow"),
     ledBar: $("ledBar"),
+    txtLayerBadge: $("txtLayerBadge"),
     txtActiveLayerTag: $("txtActiveLayerTag"),
+    activityBadge: $("activityBadge"),
+    txtActivityBadge: $("txtActivityBadge"),
     padLedStrip: $("padLedStrip"),
     knobWheelZone: $("knobWheelZone"),
     knobDialArm: $("knobDialArm"),
     arcKnobCcw: $("arcKnobCcw"),
     arcKnobCw: $("arcKnobCw"),
+    glyphKnobCcw: $("glyphKnobCcw"),
+    glyphKnobCw: $("glyphKnobCw"),
     panelNoSelection: $("panelNoSelection"),
     panelInspectorEditor: $("panelInspectorEditor"),
     txtSelectedInput: $("txtSelectedInput"),
@@ -504,14 +511,13 @@
 
   function renderPad() {
     const layer = currentLayer();
-    el.txtActiveLayerTag.textContent = `LAYER ${config.ActiveLayerIndex + 1} · ${layer.Name.toUpperCase()}`;
+    el.txtLayerBadge.textContent = `LAYER ${config.ActiveLayerIndex + 1} / ${config.Layers.length}`;
+    el.txtActiveLayerTag.textContent = layer.Name;
 
     for (const id of INPUT_ORDER) {
       const action = layer.Bindings[id];
       const lbl = $(`lbl${id}`);
-      const sub = $(`sub${id}`);
       if (lbl) lbl.textContent = formatActionLabel(action);
-      if (sub) sub.textContent = formatActionSubLabel(action);
     }
 
     document.querySelectorAll("[data-input]").forEach(node => {
@@ -522,9 +528,17 @@
     document.querySelectorAll(".led-pill").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.led === layer.LedMode);
     });
+    const acrylic = el.padChassis.querySelector(".acrylic-chassis");
     el.padLedStrip.classList.remove("off", "rainbow");
-    if (layer.LedMode === "Off") el.padLedStrip.classList.add("off");
-    else if (layer.LedMode === "Rainbow") el.padLedStrip.classList.add("rainbow");
+    el.padUnderglow.classList.remove("off");
+    if (acrylic) acrylic.classList.remove("led-off");
+    if (layer.LedMode === "Off") {
+      el.padLedStrip.classList.add("off");
+      el.padUnderglow.classList.add("off");
+      if (acrylic) acrylic.classList.add("led-off");
+    } else if (layer.LedMode === "Rainbow") {
+      el.padLedStrip.classList.add("rainbow");
+    }
   }
 
   function renderInspector() {
@@ -578,6 +592,15 @@
   function animateInput(inputId) {
     if (!config.AnimationsEnabled) return;
 
+    const badgeText = {
+      Key1: "K1 · Press", Key2: "K2 · Press", Key3: "K3 · Press",
+      KnobCcw: "⟲ CCW", KnobPress: "KNOB · Click", KnobCw: "⟳ CW"
+    }[inputId] || inputId;
+    el.txtActivityBadge.textContent = badgeText;
+    el.activityBadge.classList.add("visible");
+    clearTimeout(flashTimers.get("activity"));
+    flashTimers.set("activity", setTimeout(() => el.activityBadge.classList.remove("visible"), 750));
+
     const target = document.querySelector(`[data-input="${inputId}"]`);
     if (target) {
       const cls = inputId === "KnobCcw" || inputId === "KnobCw" ? "flash" : "pressed";
@@ -593,9 +616,14 @@
       el.knobDialArm.style.transform = `rotate(${knobAngle}deg)`;
 
       const arc = inputId === "KnobCw" ? el.arcKnobCw : el.arcKnobCcw;
+      const glyph = inputId === "KnobCw" ? el.glyphKnobCw : el.glyphKnobCcw;
       arc.classList.add("flash");
+      glyph.classList.add("flash");
       clearTimeout(flashTimers.get(`arc_${inputId}`));
-      flashTimers.set(`arc_${inputId}`, setTimeout(() => arc.classList.remove("flash"), 260));
+      flashTimers.set(`arc_${inputId}`, setTimeout(() => {
+        arc.classList.remove("flash");
+        glyph.classList.remove("flash");
+      }, 280));
 
       clearTimeout(knobResetTimer);
       knobResetTimer = setTimeout(() => {
@@ -974,14 +1002,13 @@
 
     // Diagram clicks + background deselect
     el.stageBg.addEventListener("click", e => {
-      if (e.target === el.stageBg) {
-        selectedInput = null;
-        isRecording = false;
-        el.btnRecordKey.classList.remove("recording");
-        el.btnRecordKey.textContent = "⏺ Record";
-        renderPad();
-        renderInspector();
-      }
+      if (e.target.closest("[data-input], #ledBar, .acrylic-chassis")) return;
+      selectedInput = null;
+      isRecording = false;
+      el.btnRecordKey.classList.remove("recording");
+      el.btnRecordKey.textContent = "⏺ Record";
+      renderPad();
+      renderInspector();
     });
 
     document.querySelectorAll("[data-input]").forEach(node => {
