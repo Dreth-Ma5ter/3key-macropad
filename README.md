@@ -5,8 +5,8 @@
 <h1 align="center">3key macropad</h1>
 
 <p align="center">
-  A lightweight, zero-dependency Windows programmer &amp; live visualizer for <strong>3 Keys + 1 Rotary Knob</strong> USB HID macropads (<code>1189:8890</code> / CH57x).<br/>
-  <sub>Built by Dreth · Single-file <code>.exe</code> (~450 KB) · 0 external NuGet packages</sub>
+  Open-source Windows configuration software, HID flasher, &amp; live visualizer for <strong>3-Key + 1-Rotary-Knob USB-C mini macropads</strong> (<code>VID 0x1189 / PID 0x8890</code> · CH57x / <code>MINI_KB</code>).<br/>
+  <sub>Built by Dreth · Clean open-source alternative to vendor mini-keyboard tools · Single-file <code>.exe</code> (~444 KB) · Zero external NuGet dependencies</sub>
 </p>
 
 <p align="center">
@@ -67,6 +67,19 @@
 ### 3. Hardware Layers & LED Notes (`1189:8890`)
 - **Active Layer vs. All 3 Layers:** By default (`☰ Menu ▾ → Flash: Active Layer Only`), flashing writes the selected tab directly to hardware Layer 1—ideal for 3-key + 1-knob units without a physical layer button. If your PCB has a small side/back layer button, switch to **Flash: All 3 Layers** in `☰ Menu ▾`.
 - **Pad LED Modes:** `1189:8890` firmware supports 3 hardware LED states: **Off (HW 0)**, **Follow Key (HW 1)**, and **Sequential Cycle (HW 2)**. Custom per-key RGB hex colors are not supported by the `1189:8890` microcontroller firmware.
+
+---
+
+## Supported Hardware & Device IDs
+
+Designed as a clean, open-source Windows 10/11 replacement for bundled vendor utilities (`MINI KEYBOARD` / `MINI_KB`) on common 3-key + 1-knob macro keypads sold on Amazon, AliExpress, and Temu:
+
+| Property | Value |
+| :--- | :--- |
+| **USB Vendor / Product ID** | `1189:8890` (`VID_1189&PID_8890`) |
+| **Controller Family** | CH57x (`HID` protocol, 3 onboard layers) |
+| **Supported Layout** | 3 Mechanical Keys (`K1`–`K3`) + 1 Clickable Rotary Encoder (`Knob Left`, `Knob Press`, `Knob Right`) |
+| **Platform** | Windows 10 / 11 (`x64`, `.NET 10` Desktop Runtime) |
 
 ---
 
