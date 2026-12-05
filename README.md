@@ -5,8 +5,13 @@
 <h1 align="center">3key macropad</h1>
 
 <p align="center">
-  Open-source Windows configuration software, HID flasher, &amp; live visualizer for <strong>3-Key + 1-Rotary-Knob USB-C mini macropads</strong> (<code>VID 0x1189 / PID 0x8890</code> · CH57x / <code>MINI_KB</code>).<br/>
+  Open-source Windows &amp; WebHID configuration software, HID flasher, &amp; live visualizer for <strong>3-Key + 1-Rotary-Knob USB-C mini macropads</strong> (<code>VID 0x1189 / PID 0x8890</code> · CH57x / <code>MINI_KB</code>).<br/>
   <sub>Built by Dreth · Clean open-source alternative to vendor mini-keyboard tools · Single-file <code>.exe</code> (~444 KB) · Zero external NuGet dependencies</sub>
+</p>
+
+<p align="center">
+  <a href="https://dreth-ma5ter.github.io/3key-macropad/"><strong>🌐 Open Web Configurator (No Download · Chrome / Edge)</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Dreth-Ma5ter/3key-macropad/releases/latest"><strong>⬇ Download Windows App (.exe)</strong></a>
 </p>
 
 <p align="center">
@@ -48,7 +53,11 @@
 
 ## Quick Start Guide
 
-### 1. Download & Run
+### 1. Option A — Browser Version (No Download)
+1. Open the [**Web Configurator**](https://dreth-ma5ter.github.io/3key-macropad/) in **Google Chrome** or **Microsoft Edge**.
+2. Plug in your macropad via USB, click **Connect 1189:8890**, pick your device, edit keys/knob, and click **⚡ Flash to Macropad**. *(Shortcuts, Media, Mouse, No Key, LED modes, and JSON import/export all work directly from the browser via WebHID.)*
+
+### 2. Option B — Windows Desktop App
 1. Download **`3Key Macropad.exe`** from the [**Releases**](../../releases) page (or run `dist\3Key Macropad.exe`).
 2. Requires the **.NET 10 Desktop Runtime** on Windows 10/11 (installed on most modern dev setups; if prompted, Windows will link directly to Microsoft's official runtime installer).
 3. Plug in your 3-key + 1-knob macropad via USB—the header pill will show **`Connected · 1189:8890`**.

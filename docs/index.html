@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3key macropad · Web Configurator (CH57x / 1189:8890)</title>
+  <meta name="description" content="Zero-install WebHID configurator for 3-Key + 1-Rotary-Knob USB-C macropads (VID 1189 PID 8890 / CH57x / MINI_KB). Program keys, knob, media, mouse, and LED modes right from Chrome or Edge." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="icon.png" alt="3key macropad" class="brand-icon" />
+        <span class="brand-title">3key macropad</span>
+        <span class="web-badge">WebHID</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnHidPill" class="status-pill" type="button" title="Connect or inspect your 1189:8890 macropad via WebHID">
+          <span class="status-dot"></span>
+          <span id="txtHidStatus">Connect 1189:8890</span>
+        </button>
+
+        <a class="ghost-btn" href="https://github.com/Dreth-Ma5ter/3key-macropad/releases/latest" target="_blank" rel="noopener noreferrer" title="Download Windows desktop version">
+          Desktop .exe
+        </a>
+
+        <div class="menu-anchor">
+          <button id="btnMenu" class="menu-btn" type="button" aria-expanded="false" aria-controls="menuPopup">
+            ☰ Menu ▾
+          </button>
+          <div id="menuPopup" class="menu-popup" hidden>
+            <div class="menu-section-title">Theme</div>
+            <div id="themeMenuList"></div>
+
+            <div class="menu-divider"></div>
+            <div class="menu-section-title">Preferences</div>
+            <button id="btnToggleFlashMode" class="menu-item" type="button">
+              <span id="txtFlashMode">Flash: Active Layer Only</span>
+              <span class="menu-item-check">⇄</span>
+            </button>
+            <button id="btnToggleAnimations" class="menu-item" type="button">
+              <span>Live Animations</span>
+              <span id="chkAnimations" class="menu-item-check">✓</span>
+            </button>
+            <button id="btnToggleDots" class="menu-item" type="button">
+              <span>Dotted Background</span>
+              <span id="chkDots" class="menu-item-check">✓</span>
+            </button>
+
+            <div class="menu-divider"></div>
+            <div class="menu-section-title">Profiles (JSON)</div>
+            <button id="btnImportJson" class="menu-item" type="button">
+              <span>Import profiles.json…</span>
+              <span class="menu-item-check">↗</span>
+            </button>
+            <button id="btnExportJson" class="menu-item" type="button">
+              <span>Export profiles.json</span>
+              <span class="menu-item-check">↘</span>
+            </button>
+            <button id="btnScanAllHid" class="menu-item" type="button">
+              <span>Scan All USB HID Devices…</span>
+              <span class="menu-item-check">USB</span>
+            </button>
+
+            <div class="menu-divider"></div>
+            <div class="menu-footer">Dreth 05/12/2026</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- WebHID Compatibility Notice (shown only when unsupported or file://) -->
+    <div id="compatBanner" class="compat-banner" hidden>
+      <span id="compatMessage"></span>
+      <a href="https://github.com/Dreth-Ma5ter/3key-macropad/releases/latest" target="_blank" rel="noopener noreferrer">Download Windows App</a>
+    </div>
+
+    <!-- Layer Tabs -->
+    <div class="layer-bar">
+      <div id="layerTabs" class="layer-tabs"></div>
+      <div class="layer-tools">
+        <button id="btnAddLayer" class="ghost-btn sm" type="button">+ Layer</button>
+        <button id="btnDupLayer" class="ghost-btn sm" type="button">Duplicate</button>
+        <button id="btnRenameLayer" class="ghost-btn sm" type="button">Rename</button>
+        <button id="btnDeleteLayer" class="ghost-btn sm" type="button">Delete</button>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Interactive Macropad Diagram -->
+      <section id="stageBg" class="stage dotted">
+        <div class="pad-chassis" id="padChassis">
+          <div class="pad-top-row">
+            <span>CH57x · 1189:8890</span>
+            <span id="txtActiveLayerTag">LAYER 1 · PRODUCTIVITY</span>
+          </div>
+          <div id="padLedStrip" class="pad-led-indicator"></div>
+
+          <div class="pad-controls-grid">
+            <div class="keys-row">
+              <button class="keycap" data-input="Key1" type="button">
+                <div class="keycap-face">
+                  <span class="keycap-slot">K1</span>
+                  <span class="keycap-action" id="lblKey1">Ctrl+C</span>
+                  <span class="keycap-type" id="subKey1">Shortcut</span>
+                </div>
+              </button>
+
+              <button class="keycap" data-input="Key2" type="button">
+                <div class="keycap-face">
+                  <span class="keycap-slot">K2</span>
+                  <span class="keycap-action" id="lblKey2">Ctrl+V</span>
+                  <span class="keycap-type" id="subKey2">Shortcut</span>
+                </div>
+              </button>
+
+              <button class="keycap" data-input="Key3" type="button">
+                <div class="keycap-face">
+                  <span class="keycap-slot">K3</span>
+                  <span class="keycap-action" id="lblKey3">Ctrl+Z</span>
+                  <span class="keycap-type" id="subKey3">Shortcut</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="knob-column">
+              <div class="knob-ring-wrap" id="knobWheelZone" title="Click center for Knob Press or scroll wheel to preview Left/Right">
+                <div id="arcKnobCcw" class="knob-arc ccw"></div>
+                <div id="arcKnobCw" class="knob-arc cw"></div>
+
+                <button class="knob-press-btn" data-input="KnobPress" type="button">
+                  <div class="knob-cap">
+                    <div id="knobDialArm" class="knob-dial-arm">
+                      <span class="knob-dial-notch"></span>
+                    </div>
+                    <span class="knob-label-top">KNOB</span>
+                    <span class="knob-label-main" id="lblKnobPress">Mute</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="knob-side-btns">
+                <button class="knob-turn-pill" data-input="KnobCcw" type="button">
+                  <span class="knob-turn-dir">↺ Left</span>
+                  <span class="knob-turn-act" id="lblKnobCcw">Vol -</span>
+                </button>
+                <button class="knob-turn-pill" data-input="KnobCw" type="button">
+                  <span class="knob-turn-dir">↻ Right</span>
+                  <span class="knob-turn-act" id="lblKnobCw">Vol +</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware LED Selector -->
+        <div class="led-bar" id="ledBar">
+          <span class="led-title">PAD LED MODE</span>
+          <div class="led-pills">
+            <button class="pill-toggle led-pill" data-led="Off" type="button">Off (HW 0)</button>
+            <button class="pill-toggle led-pill" data-led="Reactive" type="button">Follow Key (HW 1)</button>
+            <button class="pill-toggle led-pill" data-led="Rainbow" type="button">Color Cycle (HW 2)</button>
+          </div>
+        </div>
+
+        <p class="stage-hint">
+          Click any key or knob direction to edit · Scroll wheel over the knob to animate · Click background to deselect
+        </p>
+      </section>
+
+      <!-- Right Inspector -->
+      <aside class="inspector">
+        <div id="panelNoSelection" class="empty-state">
+          <div class="empty-state-title">Click a Key or Knob to Edit</div>
+          <p class="empty-state-sub">
+            Select Key 1–3, Knob Press, Knob Left, or Knob Right on the macropad diagram to configure its binding.
+          </p>
+        </div>
+
+        <div id="panelInspectorEditor" class="inspector-body" hidden>
+          <div class="inspector-head">
+            <div>
+              <div class="inspector-eyebrow">SELECTED INPUT</div>
+              <div class="inspector-title" id="txtSelectedInput">Key 1 (Left)</div>
+            </div>
+            <button id="btnClearAction" class="ghost-btn sm" type="button">Clear</button>
+          </div>
+
+          <div>
+            <label class="field-label">Action Type</label>
+            <div class="pill-wrap" id="actionTypePills">
+              <button class="pill-toggle type-pill" data-kind="Shortcut" type="button">Shortcut</button>
+              <button class="pill-toggle type-pill" data-kind="Media" type="button">Media</button>
+              <button class="pill-toggle type-pill" data-kind="Mouse" type="button">Mouse</button>
+              <button class="pill-toggle type-pill" data-kind="Disabled" type="button">No Key</button>
+            </div>
+          </div>
+
+          <!-- Shortcut Controls -->
+          <div id="panelShortcut">
+            <label class="field-label">Modifiers</label>
+            <div class="mod-grid" style="margin-bottom: 12px;">
+              <button class="pill-toggle mod-pill" data-mod="Ctrl" type="button">Ctrl</button>
+              <button class="pill-toggle mod-pill" data-mod="Shift" type="button">Shift</button>
+              <button class="pill-toggle mod-pill" data-mod="Alt" type="button">Alt</button>
+              <button class="pill-toggle mod-pill" data-mod="Win" type="button">Win</button>
+            </div>
+
+            <label class="field-label" for="cmbKeySelect">Key</label>
+            <div class="key-row">
+              <select id="cmbKeySelect" class="select-input"></select>
+              <button id="btnRecordKey" class="record-btn" type="button">⏺ Record</button>
+            </div>
+          </div>
+
+          <!-- Media Controls -->
+          <div id="panelMedia" hidden>
+            <label class="field-label" for="cmbMediaSelect">Media Command</label>
+            <select id="cmbMediaSelect" class="select-input"></select>
+          </div>
+
+          <!-- Mouse Controls -->
+          <div id="panelMouse" hidden>
+            <label class="field-label" for="cmbMouseSelect">Mouse Action</label>
+            <select id="cmbMouseSelect" class="select-input"></select>
+          </div>
+
+          <!-- No Key Info -->
+          <div id="panelDisabled" class="info-note" hidden>
+            Flashes HID keycode <code>0x00</code> so this input performs no action on the hardware.
+          </div>
+
+          <div>
+            <label class="field-label" for="txtCustomLabel">Display Label (Optional)</label>
+            <input id="txtCustomLabel" class="text-input" type="text" placeholder="Auto label from key/command" maxlength="24" />
+          </div>
+
+          <div class="info-note">
+            Shortcuts, Media, Mouse, No Key, and LED modes write directly to your macropad's onboard flash via WebHID. Need host-side text snippets or app launching? Use the <a href="https://github.com/Dreth-Ma5ter/3key-macropad/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--accent-secondary)">Windows Desktop App</a>.
+          </div>
+        </div>
+
+        <div class="flash-footer">
+          <button id="btnFlashPad" class="primary-btn flash-btn" type="button">
+            ⚡ Flash to Macropad
+          </button>
+
+          <div class="packet-log-toggle">
+            <span id="txtPacketSummary">Ready · WebHID 0x1189:0x8890</span>
+            <button id="btnToggleLog" class="ghost-btn sm" type="button">HID Log</button>
+          </div>
+          <pre id="packetLog" class="packet-log" hidden></pre>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span id="txtStatus">Ready — configure keys or connect your macropad via USB.</span>
+      <span>Changes auto-save in browser storage</span>
+    </footer>
+  </div>
+
+  <!-- Rename Layer Modal -->
+  <div id="renameModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-title">Rename Layer</div>
+      <input id="txtRenameLayer" class="text-input" type="text" maxlength="32" />
+      <div class="modal-actions">
+        <button id="btnCancelRename" class="ghost-btn" type="button">Cancel</button>
+        <button id="btnConfirmRename" class="primary-btn" style="height:32px;padding:0 14px;border-radius:8px;" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="fileImportJson" type="file" accept=".json,application/json" hidden />
+  <script src="app.js"></script>
+</body>
+</html>
