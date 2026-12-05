@@ -85,7 +85,7 @@ public sealed class MacroAction
 
         return Kind switch
         {
-            ActionKind.Disabled => "None",
+            ActionKind.Disabled => "No Key",
             ActionKind.Media => MediaCommand switch
             {
                 "VolumeUp" => "Vol +",
@@ -118,7 +118,7 @@ public sealed class MacroAction
                     : "URL",
             ActionKind.SwitchLayer => TargetLayerIndex < 0 ? "Next Layer" : $"Layer {TargetLayerIndex + 1}",
             ActionKind.Shortcut => FormatShortcut(Modifiers, KeyName),
-            _ => "None"
+            _ => "No Key"
         };
     }
 
@@ -129,8 +129,13 @@ public sealed class MacroAction
         if (mods.HasFlag(KeyModifiers.Shift)) parts.Add("Shift");
         if (mods.HasFlag(KeyModifiers.Alt)) parts.Add("Alt");
         if (mods.HasFlag(KeyModifiers.Win)) parts.Add("Win");
-        if (!string.IsNullOrWhiteSpace(keyName)) parts.Add(keyName);
-        return parts.Count > 0 ? string.Join("+", parts) : "Unbound";
+        if (!string.IsNullOrWhiteSpace(keyName) &&
+            !string.Equals(keyName, "(None)", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(keyName, "None", StringComparison.OrdinalIgnoreCase))
+        {
+            parts.Add(keyName);
+        }
+        return parts.Count > 0 ? string.Join("+", parts) : "No Key";
     }
 }
 

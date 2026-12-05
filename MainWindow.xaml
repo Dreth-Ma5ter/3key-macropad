@@ -600,7 +600,7 @@
                             <ToggleButton x:Name="TypeText" Content="Text" Style="{StaticResource PillToggle}" Margin="0,0,6,6" Click="ActionType_Click" Tag="TextSnippet"/>
                             <ToggleButton x:Name="TypeLaunch" Content="Launch" Style="{StaticResource PillToggle}" Margin="0,0,6,6" Click="ActionType_Click" Tag="LaunchApp"/>
                             <ToggleButton x:Name="TypeLayer" Content="Layer" Style="{StaticResource PillToggle}" Margin="0,0,6,6" Click="ActionType_Click" Tag="SwitchLayer"/>
-                            <ToggleButton x:Name="TypeDisabled" Content="Off" Style="{StaticResource PillToggle}" Margin="0,0,0,6" Click="ActionType_Click" Tag="Disabled"/>
+                            <ToggleButton x:Name="TypeDisabled" Content="No Key" Style="{StaticResource PillToggle}" Margin="0,0,0,6" Click="ActionType_Click" Tag="Disabled"/>
                         </WrapPanel>
 
                         <!-- 1. SHORTCUT PANEL -->

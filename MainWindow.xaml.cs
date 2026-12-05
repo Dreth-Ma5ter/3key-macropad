@@ -92,7 +92,7 @@ public partial class MainWindow : Window
     private void PopulateStaticPickers()
     {
         var keyNames = KeyCodeCatalog.AllKeys.Select(k => k.Name).ToList();
-        CmbKeySelect.ItemsSource = keyNames;
+        CmbKeySelect.ItemsSource = new[] { "(None)" }.Concat(keyNames).ToList();
         CmbHostTrigger.ItemsSource = keyNames;
         CmbMediaSelect.ItemsSource = KeyCodeCatalog.MediaCommands;
         CmbMouseSelect.ItemsSource = KeyCodeCatalog.MouseCommands;
@@ -268,7 +268,11 @@ public partial class MainWindow : Window
         ModAlt.IsChecked = action.Modifiers.HasFlag(KeyModifiers.Alt);
         ModWin.IsChecked = action.Modifiers.HasFlag(KeyModifiers.Win);
 
-        CmbKeySelect.SelectedItem = KeyCodeCatalog.FindByName(action.KeyName)?.Name ?? "C";
+        CmbKeySelect.SelectedItem = string.IsNullOrWhiteSpace(action.KeyName) ||
+                                     string.Equals(action.KeyName, "(None)", StringComparison.OrdinalIgnoreCase) ||
+                                     string.Equals(action.KeyName, "None", StringComparison.OrdinalIgnoreCase)
+            ? "(None)"
+            : KeyCodeCatalog.FindByName(action.KeyName)?.Name ?? "C";
         CmbMediaSelect.SelectedItem = action.MediaCommand;
         CmbMouseSelect.SelectedItem = action.MouseCommand;
         TxtSnippet.Text = action.TextPayload;
@@ -740,7 +744,7 @@ public partial class MainWindow : Window
     private void CmbKeySelect_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_isLoadingUi || _selectedInput is not { } selectedId || CmbKeySelect.SelectedItem is not string keyName) return;
-        CurrentLayer.GetBinding(selectedId).KeyName = keyName;
+        CurrentLayer.GetBinding(selectedId).KeyName = keyName == "(None)" ? string.Empty : keyName;
         SaveConfig();
         RefreshPadVisuals();
     }
@@ -870,6 +874,8 @@ public partial class MainWindow : Window
         if (_selectedInput is not { } selectedId) return;
         var action = CurrentLayer.GetBinding(selectedId);
         action.Kind = ActionKind.Disabled;
+        action.Modifiers = KeyModifiers.None;
+        action.KeyName = string.Empty;
         action.CustomLabel = string.Empty;
         SaveConfig();
         RefreshPadVisuals();
