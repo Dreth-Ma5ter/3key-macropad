@@ -34,6 +34,18 @@
 
 ---
 
+## Screenshots & Themes
+
+| Cyberpunk 2077 · Media & Audio Layer | GTA 6 · Code & Dev Layer |
+| :---: | :---: |
+| <img src="docs/theme-cyberpunk.png" alt="Cyberpunk 2077 theme and Media layer" width="420" /> | <img src="docs/theme-gta6.png" alt="GTA 6 theme and Code & Dev layer" width="420" /> |
+
+| Fallout · Pip-Boy | Red Dead Redemption |
+| :---: | :---: |
+| <img src="docs/theme-fallout.png" alt="Fallout Pip-Boy theme" width="420" /> | <img src="docs/theme-rdr.png" alt="Red Dead Redemption theme" width="420" /> |
+
+---
+
 ## Quick Start Guide
 
 ### 1. Download & Run
